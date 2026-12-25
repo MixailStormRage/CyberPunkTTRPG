@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyberpunk 2020 — Интерактивный лист персонажа</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/print.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="brand-mark">CP2020</span>
+        <span class="brand-title">Лист персонажа</span>
+      </div>
+
+      <div class="roster-controls">
+        <label for="roster-select" class="small muted">Персонаж:</label>
+        <select id="roster-select" class="select select-sm" style="width:auto; min-width:170px;" aria-label="Выбор персонажа"></select>
+        <button id="btn-new-char" class="btn btn-sm btn-primary" type="button" title="Создать нового персонажа">+ Новый</button>
+        <button id="btn-dup-char" class="btn btn-sm" type="button" title="Дублировать текущего персонажа">Копия</button>
+        <button id="btn-del-char" class="btn btn-sm btn-danger" type="button" title="Удалить текущего персонажа">Удалить</button>
+      </div>
+
+      <div class="toolbar-actions">
+        <button id="btn-toggle-dice" class="btn btn-sm btn-cyan" type="button" title="Открыть журнал бросков">🎲 Броски <span id="dice-count-badge" class="badge">0</span></button>
+        <button id="btn-export-json" class="btn btn-sm" type="button" title="Сохранить лист в JSON">💾 JSON</button>
+        <label class="btn btn-sm" for="file-import-json" title="Загрузить лист из JSON">📂 Импорт</label>
+        <input id="file-import-json" type="file" accept=".json,application/json" hidden />
+        <button id="btn-print" class="btn btn-sm" type="button" title="Печать или экспорт в PDF">🖨 PDF / Печать</button>
+        <button id="btn-theme" class="btn btn-sm" type="button" title="Переключить тему (Тёмная / Светлая)">☀ Тема</button>
+        <button id="btn-settings" class="btn btn-sm" type="button" title="Настройки листа и правил">⚙ Настройки</button>
+        <button id="btn-help" class="btn btn-sm" type="button" title="Справка по расчётам и правилам">?</button>
+      </div>
+    </div>
+
+    <nav class="section-nav" aria-label="Разделы листа">
+      <a class="nav-pill" href="#sec-core">Статы и Ранения</a>
+      <a class="nav-pill" href="#sec-skills" data-nav="skills">Умения</a>
+      <a class="nav-pill" href="#sec-weapons" data-nav="weapons">Оружие</a>
+      <a class="nav-pill" href="#sec-armor" data-nav="armor">Броня</a>
+      <a class="nav-pill" href="#sec-cyber" data-nav="cybernetics">Кибернетика</a>
+      <a class="nav-pill" href="#sec-gear" data-nav="gear">Снаряжение</a>
+      <a class="nav-pill" href="#sec-netrun" data-nav="netrun">Кибердека и Нетран</a>
+      <a class="nav-pill" href="#sec-vehicles" data-nav="vehicles">Транспорт</a>
+      <a class="nav-pill" href="#sec-lifestyle" data-nav="lifestyle">Финансы и Быт</a>
+      <a class="nav-pill" href="#sec-lifepath" data-nav="lifepath">Жизненный путь</a>
+      <a class="nav-pill" href="#sec-contacts" data-nav="contacts">Контакты</a>
+      <a class="nav-pill" href="#sec-notes" data-nav="notes">Заметки</a>
+    </nav>
+  </header>
+
+  <main class="sheet-main">
+    <section id="sec-core" class="sheet-section"></section>
+    <section id="sec-skills" class="sheet-section" data-section="skills"></section>
+    <section id="sec-weapons" class="sheet-section" data-section="weapons"></section>
+    <section id="sec-armor" class="sheet-section" data-section="armor"></section>
+    <section id="sec-cyber" class="sheet-section" data-section="cybernetics"></section>
+    <section id="sec-gear" class="sheet-section" data-section="gear"></section>
+    <section id="sec-netrun" class="sheet-section" data-section="netrun"></section>
+    <section id="sec-vehicles" class="sheet-section" data-section="vehicles"></section>
+    <section id="sec-lifestyle" class="sheet-section" data-section="lifestyle"></section>
+    <section id="sec-lifepath" class="sheet-section" data-section="lifepath"></section>
+    <section id="sec-contacts" class="sheet-section" data-section="contacts"></section>
+    <section id="sec-notes" class="sheet-section" data-section="notes"></section>
+  </main>
+
+  <aside id="dice-drawer" class="dice-drawer" aria-label="Журнал бросков">
+    <div class="dialog-head">
+      <h2 class="dialog-title">🎲 Журнал бросков</h2>
+      <div class="inline-row">
+        <button id="btn-quick-d10" class="btn btn-xs btn-cyan" type="button">1D10</button>
+        <button id="btn-clear-dice" class="btn btn-xs" type="button">Очистить</button>
+        <button id="btn-close-dice" class="btn btn-xs" type="button" aria-label="Закрыть журнал">✕</button>
+      </div>
+    </div>
+    <div style="padding:8px 10px; border-bottom:1px solid var(--border); display:flex; gap:6px;">
+      <input id="custom-dice-input" class="input input-sm mono" type="text" placeholder="Формула: 2d6+1 или 3к6" />
+      <button id="btn-roll-custom" class="btn btn-sm btn-primary" type="button">Бросить</button>
+    </div>
+    <div id="dice-log-list" class="dice-log-list"></div>
+  </aside>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <dialog id="app-dialog" class="cp-dialog">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h3 id="dialog-title" class="dialog-title">Окно</h3>
+        <button id="dialog-close" class="btn btn-xs" type="button" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="dialog-body" class="dialog-body"></div>
+      <div id="dialog-foot" class="dialog-foot"></div>
+    </div>
+  </dialog>
+
+  <!-- Data Catalogs -->
+  <script defer src="data/core-rules.js"></script>
+  <script defer src="data/weapons.js"></script>
+  <script defer src="data/armor.js"></script>
+  <script defer src="data/cyberware.js"></script>
+  <script defer src="data/gear.js"></script>
+  <script defer src="data/vehicles.js"></script>
+  <script defer src="data/netrun.js"></script>
+
+  <!-- Core Logic -->
+  <script defer src="js/rules.js"></script>
+  <script defer src="js/dice.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/lifepath.js"></script>
+
+  <!-- UI Modules -->
+  <script defer src="js/ui-core.js"></script>
+  <script defer src="js/ui-sections.js"></script>
+  <script defer src="js/ui-netrun.js"></script>
+  <script defer src="js/ui-life.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

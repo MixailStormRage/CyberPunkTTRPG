@@ -1,0 +1,18 @@
+# Reference rulebooks, fan PDFs, and raw HTML dumps (not for public distribution)
+*.pdf
+everything.html
+*.zip
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+.vscode/
+.idea/

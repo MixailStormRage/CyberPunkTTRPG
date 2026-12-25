@@ -1,0 +1,109 @@
+/* Print / PDF layout inspired by List_personazha_2_0-Kopirovat.pdf */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #ffffff;
+    --bg-hover: #f5f5f5;
+    --border: #222222;
+    --border-strong: #111111;
+    --text: #000000;
+    --text-muted: #333333;
+    --text-dim: #555555;
+    --accent: #b00020;
+    --accent-soft: #f6eaec;
+    --cyan: #000000;
+    --cyan-soft: #efefef;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 9pt;
+    line-height: 1.28;
+  }
+
+  .topbar,
+  .section-nav,
+  .dice-drawer,
+  .toast-stack,
+  dialog,
+  .no-print,
+  .btn,
+  .section-tools,
+  .avatar-actions,
+  .tab-bar {
+    display: none !important;
+  }
+
+  .sheet-main {
+    max-width: 100%;
+    padding: 0;
+    gap: 8px;
+  }
+
+  .sheet-section {
+    box-shadow: none !important;
+    border: 1.5px solid #000;
+    border-radius: 0;
+    break-inside: auto;
+  }
+
+  .sheet-section.collapsed .section-body {
+    display: block !important;
+  }
+
+  .section-header {
+    background: #111 !important;
+    color: #fff !important;
+    padding: 4px 8px;
+    border-left: none;
+  }
+
+  .section-title-btn {
+    color: #fff !important;
+    font-size: 9.5pt;
+  }
+
+  .section-title-btn .chevron {
+    display: none;
+  }
+
+  .core-grid {
+    grid-template-columns: 185px 1fr 240px !important;
+    gap: 8px;
+  }
+
+  .subcard,
+  .stat-tile,
+  .skill-cat-card {
+    box-shadow: none !important;
+    border-radius: 0;
+    break-inside: avoid;
+  }
+
+  /* Hide unranked skills in print so the skill sheet stays compact */
+  .skill-row:not(.ranked) {
+    display: none !important;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    border: none;
+    border-bottom: 1px solid #888;
+    border-radius: 0;
+    padding: 1px 2px;
+    background: transparent !important;
+    color: #000 !important;
+  }
+}

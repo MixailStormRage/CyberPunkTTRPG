@@ -1,0 +1,111 @@
+/* Design tokens for Cyberpunk 2020 Character Sheet (Dark Terminal & Light Print themes) */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0d12;
+  --bg-elev: #111620;
+  --bg-card: #151c28;
+  --bg-input: #0c1018;
+  --bg-hover: #1d2636;
+  --border: #273347;
+  --border-strong: #394a66;
+  --text: #e9eff7;
+  --text-muted: #8c9db8;
+  --text-dim: #5d6e87;
+
+  --accent: #ff2a55;
+  --accent-soft: rgba(255, 42, 85, 0.14);
+  --accent-hover: #ff476c;
+  --cyan: #00e5ff;
+  --cyan-soft: rgba(0, 229, 255, 0.12);
+  --amber: #ffb020;
+  --amber-soft: rgba(255, 176, 32, 0.14);
+  --green: #22d37b;
+  --green-soft: rgba(34, 211, 123, 0.14);
+  --danger: #ff3b5c;
+  --danger-soft: rgba(255, 59, 92, 0.16);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.65);
+
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "JetBrains Mono", "Consolas", monospace;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef0f4;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f8f9fb;
+  --bg-hover: #e6ebf2;
+  --border: #cdd4e0;
+  --border-strong: #9aa6ba;
+  --text: #11151c;
+  --text-muted: #4b576b;
+  --text-dim: #738096;
+
+  --accent: #c8102e;
+  --accent-soft: rgba(200, 16, 46, 0.09);
+  --accent-hover: #a90d27;
+  --cyan: #006a80;
+  --cyan-soft: rgba(0, 106, 128, 0.1);
+  --amber: #b36b00;
+  --amber-soft: rgba(179, 107, 0, 0.12);
+  --green: #0f8a4b;
+  --green-soft: rgba(15, 138, 75, 0.11);
+  --danger: #c8102e;
+  --danger-soft: rgba(200, 16, 46, 0.11);
+
+  --shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 36px rgba(15, 23, 42, 0.2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 14px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono,
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
